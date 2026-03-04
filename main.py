@@ -369,7 +369,8 @@ if logo_path.exists():
 st.sidebar.title("🚀 控制中心")
 
 with st.sidebar.expander("🔑 AI 設定", expanded=True):
-    api_key = st.text_input("Gemini API Key", type="password")
+    default_key = st.secrets.get("GEMINI_API_KEY", "")
+    api_key = st.text_input("Gemini API Key", value=default_key, type="password")
 
 with st.sidebar.expander("📊 查詢參數", expanded=True):
     stock_id = st.text_input("股票代碼", value="2330", help="例如：2330, 2317")
